@@ -1,0 +1,23 @@
+<h1>Quizler</h1>
+
+<div class="card" *ngIf="loading">Loading questions…</div>
+<div class="card" *ngIf="error">{{ error }}</div>
+
+<div class="card" *ngIf="!loading && !error && currentQuestion">
+    <div class="col">
+        <div class="row center"><h2><strong>{{ currentQuestion.text }}</strong></h2></div>
+        @for (opt of options; track opt.id) {
+                <button (click)="selectOption(opt)">
+                    <span>{{ opt.text }}</span>
+                </button>
+        }
+    </div>
+</div>
+<div class="card" *ngIf="!currentQuestion">
+    <div class="col">
+        <div><strong>You finished!</strong></div>
+        <div><strong>Score: {{ score }}</strong></div>
+        <button (click)="restartQuiz()">Restart Quiz</button>
+    </div>
+</div>
+

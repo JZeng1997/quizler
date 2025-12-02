@@ -1,0 +1,32 @@
+<h1>Create Question</h1>
+
+<div class="card" style="max-width:720px;">
+  <form (ngSubmit)="submit()" #form="ngForm">
+    <label for="qtext">Question Text</label>
+    <textarea id="qtext" name="text" [(ngModel)]="text" rows="3" required></textarea>
+
+    <div class="options">
+      <div class="options-header">
+        <strong>Options</strong>
+        <div>
+          <button type="button" class="secondary" (click)="addOption()">+ Add option</button>
+        </div>
+      </div>
+
+      <div *ngFor="let opt of options; let i = index" class="option-item card">
+        <label>Option {{ i + 1 }}</label>
+        <input type="text" [(ngModel)]="opt.text" name="opt{{i}}text" placeholder="Option text" required />
+        <div class="option-actions">
+          <input type="radio" [checked]="opt.isCorrect" name="correct" (change)="markCorrect(i)" /> Correct answer
+          <button type="button" class="secondary" (click)="removeOption(i)">Remove</button>
+        </div>
+      </div>
+      <div class="small">Exactly one option must be marked correct. Minimum 2 options.</div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit">Create</button>
+      <span class="small" *ngIf="message" [style.color]="messageColor">{{ message }}</span>
+    </div>
+  </form>
+</div>

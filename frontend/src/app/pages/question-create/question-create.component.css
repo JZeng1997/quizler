@@ -1,0 +1,5 @@
+.options{margin:1rem 0}
+.options-header{display:flex;justify-content:space-between;align-items:center}
+.option-item{margin-top:.5rem}
+.option-actions{margin-top:.5rem;display:flex;align-items:center;gap:.5rem}
+.form-actions{display:flex;gap:.5rem;align-items:center}

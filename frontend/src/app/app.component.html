@@ -1,0 +1,13 @@
+<nav>
+  <div class="brand">
+    <span class="brand-icon">❓</span>
+    <a routerLink="/" routerLinkActive="active">Quizler</a>
+  </div>
+  <div>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Questions</a>
+    <a routerLink="/create" routerLinkActive="active">Create</a>
+  </div>
+</nav>
+<div class="container">
+  <router-outlet />
+</div>
